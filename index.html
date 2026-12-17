@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- uji kirim dari VS Code -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -117,6 +116,36 @@ section{padding:64px 0 8px}
 .kosong a{color:var(--hijau);font-weight:800}
 @media(max-width:900px){.daftar-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.daftar-grid{grid-template-columns:1fr}}
+
+/* keranjang tanya stok */
+.barang .aksi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.barang .tambah-keranjang{border:2px solid var(--hijau);background:#fff;color:var(--hijau);font-weight:800;border-radius:999px;padding:11px 10px;cursor:pointer;font-size:.95rem}
+.barang .tambah-keranjang:hover{background:#e9f4ec}
+.barang .tambah-keranjang.sudah{background:var(--hijau);color:#fff}
+.keranjang-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:41;background:var(--hijau-gelap);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;display:none;align-items:center;gap:14px;box-shadow:0 14px 34px rgba(23,33,27,.35);max-width:calc(100vw - 24px)}
+.keranjang-bar.tampil{display:flex}
+.keranjang-bar b{white-space:nowrap}
+.keranjang-bar button{border:0;cursor:pointer;font-weight:800;border-radius:999px;padding:11px 18px;font-size:.95rem;white-space:nowrap}
+.keranjang-bar .lihat{background:#fff;color:var(--hijau-gelap)}
+.keranjang-bar .kirim{background:var(--wa);color:#fff}
+.keranjang-latar{position:fixed;inset:0;background:rgba(12,61,36,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.keranjang-latar.tampil{display:flex}
+.keranjang-panel{background:#fff;width:min(560px,100vw);max-height:86vh;overflow:auto;border-radius:26px 26px 0 0;padding:24px}
+@media(min-width:640px){.keranjang-latar{align-items:center}.keranjang-panel{border-radius:26px}}
+.keranjang-panel h3{font-size:1.3rem;margin:0 0 4px;color:var(--hijau-gelap)}
+.keranjang-panel .sub{color:var(--redup);margin:0 0 16px;font-size:.92rem}
+.keranjang-item{display:flex;align-items:center;gap:12px;border:1px solid var(--garis);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.keranjang-item .info{flex:1}
+.keranjang-item .info b{display:block}
+.keranjang-item .info span{color:var(--redup);font-size:.88rem}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid #cfe3d5;background:#fff;color:var(--hijau);font-weight:800;font-size:1.05rem;cursor:pointer}
+.qty b{min-width:22px;text-align:center}
+.hapus-item{border:0;background:none;color:var(--merah);font-weight:800;cursor:pointer;padding:6px}
+.keranjang-aksi{display:grid;gap:10px;margin-top:16px}
+.keranjang-aksi .kirim-wa{display:flex;justify-content:center;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:15px 18px}
+.keranjang-aksi .tutup{border:2px solid var(--garis);background:#fff;color:var(--tinta);font-weight:800;border-radius:999px;padding:13px 18px;cursor:pointer}
+.keranjang-kosong{text-align:center;color:var(--redup);padding:18px 6px}
 
 /* formulir di panel hijau */
 .tanya-box{background:var(--hijau-gelap);color:#fff;border-radius:30px;padding:clamp(26px,5vw,52px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(26px,5vw,56px);align-items:start}
@@ -254,7 +283,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
     </div>
   </div>
   <div class="fakta wrap" style="padding:0">
-    <div><b>500+ Jenis Barang</b><span>Peralatan &amp; spare part mesin berbagai ukuran</span></div>
+    <div><b>200+ Jenis Barang</b><span>Peralatan &amp; spare part mesin berbagai ukuran</span></div>
     <div><b>Tanya Dulu, Baru Datang</b><span>Cek stok &amp; harga lewat WhatsApp sebelum berangkat</span></div>
     <div><b>SP.8 Tanah Miring</b><span>Di jalan poros, mudah dijangkau dari Desa Amunkay</span></div>
   </div>
@@ -307,7 +336,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
   <div class="wrap">
     <div class="garis-merah"></div>
     <h2 class="judul">Daftar Barang</h2>
-    <p>Pilih jenis barangnya dulu, lalu daftar barangnya akan muncul. Harga dan ketersediaan stok silakan ditanyakan lewat WhatsApp — daftar ini terus kami lengkapi, jadi barang yang belum tampil pun tetap boleh ditanyakan.</p>
+    <p>Pilih jenis barangnya dulu, lalu daftar barangnya akan muncul. Butuh beberapa barang sekaligus? Tekan <b>+ Keranjang</b> di tiap barang, lalu tanyakan semuanya dalam satu pesan WhatsApp. Harga dan ketersediaan stok silakan ditanyakan lewat WhatsApp — daftar ini terus kami lengkapi, jadi barang yang belum tampil pun tetap boleh ditanyakan.</p>
     <div class="cari-box">
       <label style="display:block">Cari barang
         <input id="cari-barang" type="search" placeholder="Contoh: baut roda, mur 19, JIS 17" autocomplete="off" style="margin-top:7px">
@@ -464,6 +493,24 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
   </div>
 </footer>
 
+
+<div class="keranjang-bar" id="keranjang-bar" role="region" aria-label="Keranjang tanya stok">
+  <b id="keranjang-jumlah">Keranjang: 0 barang</b>
+  <button type="button" class="lihat" id="keranjang-lihat">Lihat</button>
+  <button type="button" class="kirim" id="keranjang-kirim">Tanya via WhatsApp</button>
+</div>
+<div class="keranjang-latar" id="keranjang-latar">
+  <div class="keranjang-panel" role="dialog" aria-modal="true" aria-labelledby="keranjang-judul">
+    <h3 id="keranjang-judul">Keranjang Tanya Stok</h3>
+    <p class="sub">Atur jumlahnya, lalu kirim semuanya dalam satu pesan WhatsApp. Harga dan stok kami kabari di chat.</p>
+    <div id="keranjang-isi"></div>
+    <div class="keranjang-aksi">
+      <a class="kirim-wa" id="keranjang-kirim-wa" href="https://wa.me/6282198413588" target="_blank" rel="noopener">Tanya Semua via WhatsApp</a>
+      <button type="button" class="tutup" id="keranjang-tutup">Tutup, lanjut lihat barang</button>
+    </div>
+  </div>
+</div>
+
 <a class="wa-float" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20barang." target="_blank" rel="noopener" aria-label="Chat WhatsApp Berkah Diesel">WhatsApp Kami</a>
 
 <script src="barang.js"></script>
@@ -481,6 +528,92 @@ document.getElementById('form-tanya').addEventListener('submit', function (e) {
   if (nama) pesan += '\nNama saya ' + nama + '. Terima kasih.';
   window.open('https://wa.me/6282198413588?text=' + encodeURIComponent(pesan), '_blank');
 });
+/* Keranjang tanya stok: pelanggan mengumpulkan beberapa barang,
+   lalu menanyakannya dalam satu pesan WhatsApp. Tersimpan di HP
+   pelanggan sendiri (localStorage), bukan di server toko. */
+var keranjang = [];
+try { keranjang = JSON.parse(localStorage.getItem('keranjangBerkahDiesel') || '[]'); } catch (e) { keranjang = []; }
+function kunciBarang(b) { return [b.nama, b.kategori, b.ukuran || '', b.merk || ''].join('|'); }
+function detailBarang(b) { return [b.ukuran, b.merk, b.keterangan].filter(Boolean).join(' · '); }
+function simpanKeranjang() {
+  try { localStorage.setItem('keranjangBerkahDiesel', JSON.stringify(keranjang)); } catch (e) {}
+}
+function totalKeranjang() {
+  return keranjang.reduce(function (t, i) { return t + i.jumlah; }, 0);
+}
+function pesanKeranjang() {
+  var baris = keranjang.map(function (i, n) {
+    var d = detailBarang(i);
+    return (n + 1) + '. ' + i.nama + (d ? ' (' + d + ')' : '') + ' — jumlah ' + i.jumlah;
+  });
+  return 'Halo Berkah Diesel, saya mau tanya stok dan harga barang berikut:\n' +
+    baris.join('\n') + '\nTerima kasih.';
+}
+function gambarKeranjang() {
+  var bar = document.getElementById('keranjang-bar');
+  var total = totalKeranjang();
+  bar.classList.toggle('tampil', total > 0);
+  document.getElementById('keranjang-jumlah').textContent =
+    'Keranjang: ' + total + ' barang';
+  var isi = document.getElementById('keranjang-isi');
+  if (!keranjang.length) {
+    isi.innerHTML = '<p class="keranjang-kosong">Keranjangnya masih kosong. Tekan tombol + Keranjang di barang yang Anda cari.</p>';
+  } else {
+    isi.innerHTML = keranjang.map(function (i, n) {
+      var d = detailBarang(i);
+      return '<div class="keranjang-item"><div class="info"><b>' + amanTeks(i.nama) + '</b>' +
+        (d ? '<span>' + amanTeks(d) + '</span>' : '') + '</div>' +
+        '<div class="qty"><button type="button" data-kurang="' + n + '" aria-label="Kurangi">−</button>' +
+        '<b>' + i.jumlah + '</b>' +
+        '<button type="button" data-tambah="' + n + '" aria-label="Tambah">+</button></div>' +
+        '<button type="button" class="hapus-item" data-hapus="' + n + '">Hapus</button></div>';
+    }).join('');
+  }
+  document.getElementById('keranjang-kirim-wa').href =
+    'https://wa.me/6282198413588?text=' + encodeURIComponent(pesanKeranjang());
+}
+function amanTeks(teks) {
+  return String(teks || '').replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function ubahKeranjang() { simpanKeranjang(); gambarKeranjang(); tampilDaftar(); }
+document.getElementById('keranjang-lihat').addEventListener('click', function () {
+  gambarKeranjang();
+  document.getElementById('keranjang-latar').classList.add('tampil');
+});
+document.getElementById('keranjang-tutup').addEventListener('click', function () {
+  document.getElementById('keranjang-latar').classList.remove('tampil');
+});
+document.getElementById('keranjang-latar').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('tampil');
+});
+document.getElementById('keranjang-kirim').addEventListener('click', function () {
+  if (keranjang.length) window.open('https://wa.me/6282198413588?text=' + encodeURIComponent(pesanKeranjang()), '_blank');
+});
+document.getElementById('keranjang-isi').addEventListener('click', function (e) {
+  var t = e.target.closest('button');
+  if (!t) return;
+  if (t.hasAttribute('data-tambah')) keranjang[+t.getAttribute('data-tambah')].jumlah++;
+  else if (t.hasAttribute('data-kurang')) {
+    var i = keranjang[+t.getAttribute('data-kurang')];
+    i.jumlah--;
+    if (i.jumlah < 1) keranjang.splice(+t.getAttribute('data-kurang'), 1);
+  } else if (t.hasAttribute('data-hapus')) keranjang.splice(+t.getAttribute('data-hapus'), 1);
+  else return;
+  ubahKeranjang();
+});
+document.getElementById('daftar-grid').addEventListener('click', function (e) {
+  var t = e.target.closest('.tambah-keranjang');
+  if (!t) return;
+  var b = JSON.parse(t.getAttribute('data-barang'));
+  var ada = keranjang.filter(function (i) { return kunciBarang(i) === kunciBarang(b); })[0];
+  if (ada) ada.jumlah++;
+  else keranjang.push({ nama: b.nama, kategori: b.kategori, ukuran: b.ukuran || '',
+    merk: b.merk || '', keterangan: b.keterangan || '', jumlah: 1 });
+  ubahKeranjang();
+});
+gambarKeranjang();
 var kategoriAktif = '';
 function tampilDaftar() {
   var kata = document.getElementById('cari-barang').value.trim().toLowerCase();
@@ -503,7 +636,7 @@ function tampilDaftar() {
       '<a href="https://wa.me/6282198413588?text=' +
       encodeURIComponent('Halo Berkah Diesel, saya mau tanya barang: ' + (kata || kategoriAktif)) +
       '" target="_blank" rel="noopener">Tanyakan langsung lewat WhatsApp</a>, ' +
-      'toko kami menyediakan lebih dari 500 jenis barang.</p>';
+      'toko kami menyediakan lebih dari 200 jenis barang.</p>';
     return;
   }
   function aman(teks) {
@@ -515,11 +648,15 @@ function tampilDaftar() {
     var detail = [b.ukuran, b.merk, b.keterangan].filter(Boolean).join(' · ');
     var pesan = 'Halo Berkah Diesel, saya mau tanya stok dan harga ' + b.nama +
       (detail ? ' (' + detail + ')' : '') + '.';
+    var diKeranjang = keranjang.filter(function (i) { return kunciBarang(i) === kunciBarang(b); })[0];
+    var labelTombol = diKeranjang ? '✓ Di Keranjang (' + diKeranjang.jumlah + ')' : '+ Keranjang';
     return '<article class="barang"><span class="tag">' + aman(label) + '</span>' +
       '<h3>' + aman(b.nama) + '</h3>' +
       (detail ? '<p style="margin:0;color:var(--redup);font-size:.92rem">' + aman(detail) + '</p>' : '') +
+      '<div class="aksi"><button type="button" class="tambah-keranjang' + (diKeranjang ? ' sudah' : '') +
+      '" data-barang="' + aman(JSON.stringify(b)) + '">' + labelTombol + '</button>' +
       '<a class="tanya-wa" href="https://wa.me/6282198413588?text=' + encodeURIComponent(pesan) +
-      '" target="_blank" rel="noopener">Tanya Stok via WhatsApp</a></article>';
+      '" target="_blank" rel="noopener">Tanya Stok</a></div></article>';
   }
   var urutanSub = ['Baut', 'Baut Roda', 'Baut Nepel', 'Baut JIS', 'Baut Binabol', 'Baut Sekrup', 'Mur', 'Mur Topi', 'Mur Roda'];
   function subJenis(nama) {
