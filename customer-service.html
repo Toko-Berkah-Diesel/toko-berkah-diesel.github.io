@@ -262,6 +262,25 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
   .jam-berjalan{flex-basis:100%;max-width:100%;text-align:center}
   .jam-berjalan .isi{animation-duration:30s}
 }
+
+/* label keranjang di pojok kanan atas */
+.keranjang-atas{position:relative;display:inline-grid;place-items:center;width:46px;height:46px;flex:none;
+  border:1px solid var(--garis);border-radius:14px;background:var(--putih);color:var(--hijau-gelap);
+  text-decoration:none;cursor:pointer;padding:0}
+.keranjang-atas:hover{border-color:var(--hijau);color:var(--hijau)}
+.keranjang-atas svg{width:24px;height:24px}
+.keranjang-atas .lencana{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 6px;
+  border-radius:999px;background:#c0392b;color:#fff;font-size:.78rem;font-weight:800;
+  display:none;place-items:center;border:2px solid #fffdf8}
+.keranjang-atas .lencana.tampil{display:grid}
+@media(max-width:820px){
+  .keranjang-atas{margin-left:auto}
+  /* bar keranjang di HP: pas di tengah, selebar layar dengan jarak tepi sama */
+  .keranjang-bar{width:calc(100vw - 20px);max-width:480px;justify-content:space-between;
+    padding:8px;gap:8px;border-radius:22px}
+  .keranjang-bar b{font-size:.9rem;padding-left:10px}
+  .keranjang-bar button{padding:11px 13px;font-size:.88rem}
+}
 </style>
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">
@@ -333,6 +352,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
       <a href="lokasi.html">Lokasi</a>
       <a class="btn-wa-nav" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20barang." target="_blank" rel="noopener">Chat WhatsApp</a>
     </div>
+    <a class="keranjang-atas" href="belanja.html#daftar" aria-label="Lihat keranjang tanya stok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span class="lencana"></span></a>
   </div>
 </nav>
 
@@ -440,6 +460,17 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
   }
   perbarui();
   setInterval(perbarui,60000);
+})();
+</script>
+<script>
+/* Lencana jumlah keranjang di pojok kanan atas */
+(function(){
+  try{
+    var isi=JSON.parse(localStorage.getItem('keranjangBerkahDiesel')||'[]');
+    var total=isi.reduce(function(a,i){return a+(i.jumlah||0)},0);
+    var l=document.querySelector('.keranjang-atas .lencana');
+    if(l&&total>0){l.textContent=total;l.classList.add('tampil');}
+  }catch(e){}
 })();
 </script>
 </body>
