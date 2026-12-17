@@ -6,7 +6,8 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Toko Berkah Diesel — Spare Part &amp; Peralatan Mesin, Tanah Miring</title>
-<meta name="description" content="Toko Berkah Diesel di Jl. Poros Tanah Miring SP.8, Desa Amunkay, Kec. Tanah Miring, Kab. Merauke, Papua Selatan. V-belt, bearing SKF dan Nachi, spare part mesin, baut & mur, dan peralatan mesin. Hubungi 082198413588.">
+<meta name="description" content="Toko Berkah Diesel di Jl. Poros Tanah Miring SP.8, Desa Amunkay, Kec. Tanah Miring, Kab. Merauke, Papua Selatan. V-belt, bearing SKF dan Nachi, spare part mesin, baut &amp; mur, dan peralatan mesin. Hubungi 082198413588.">
+<link rel="canonical" href="https://toko-berkah-diesel.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,7 +48,9 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bott
 .navlink a:hover{background:#efe8d8}
 .btn-wa-nav{background:var(--wa);color:#fff!important;padding:11px 18px!important}
 .btn-wa-nav:hover{background:#178a44!important}
-@media(max-width:820px){.navlink a:not(.btn-wa-nav){display:none}.merek{font-size:1.15rem}}
+.navlink a.aktif{background:var(--hijau);color:#fff}
+a.merek{text-decoration:none}
+@media(max-width:820px){nav .wrap{flex-wrap:wrap;gap:8px}.merek{font-size:1.15rem}.navlink{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.navlink a{white-space:nowrap;font-size:.9rem;padding:8px 10px}}
 
 /* hero: foto toko jadi latar penuh */
 .hero{position:relative;color:#fff;background:var(--hijau-gelap) url("foto/toko-berkah-diesel.jpg") center 34%/cover no-repeat}
@@ -141,7 +144,12 @@ section{padding:64px 0 8px}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:36px;height:36px;border-radius:50%;border:2px solid #cfe3d5;background:#fff;color:var(--hijau);font-weight:800;font-size:1.05rem;cursor:pointer}
 .qty b{min-width:22px;text-align:center}
-.hapus-item{border:0;background:none;color:var(--merah);font-weight:800;cursor:pointer;padding:6px}
+.hapus-item{border:2px solid var(--merah);background:#fff;color:var(--merah);font-weight:800;cursor:pointer;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.hapus-item:hover{background:var(--merah);color:#fff}
+.barang .batal-keranjang{border:2px solid var(--merah);background:#fff;color:var(--merah);font-weight:800;border-radius:999px;padding:11px 10px;cursor:pointer;font-size:.95rem}
+.barang .batal-keranjang:hover{background:var(--merah);color:#fff}
+.barang .aksi .penuh{grid-column:1/-1}
+.keranjang-aksi .batal-semua{border:2px solid var(--merah);background:#fff;color:var(--merah);font-weight:800;border-radius:999px;padding:13px 18px;cursor:pointer}
 .keranjang-aksi{display:grid;gap:10px;margin-top:16px}
 .keranjang-aksi .kirim-wa{display:flex;justify-content:center;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:15px 18px}
 .keranjang-aksi .tutup{border:2px solid var(--garis);background:#fff;color:var(--tinta);font-weight:800;border-radius:999px;padding:13px 18px;cursor:pointer}
@@ -253,13 +261,13 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
 
 <nav>
   <div class="wrap">
-    <div class="merek">Toko  <span>Berkah Diesel</span></div>
+    <a class="merek" href="index.html">Toko  <span>Berkah Diesel</span></a>
     <div class="navlink">
-      <a href="#belanja">Belanja</a>
-      <a href="#daftar">Daftar Barang</a>
-      <a href="#cara">Cara Belanja</a>
-      <a href="#cs">Customer Service</a>
-      <a href="#lokasi">Lokasi</a>
+      <a href="index.html" class="aktif" aria-current="page">Beranda</a>
+      <a href="belanja.html">Belanja &amp; Daftar Barang</a>
+      <a href="cara-belanja.html">Cara Belanja</a>
+      <a href="customer-service.html">Customer Service</a>
+      <a href="lokasi.html">Lokasi</a>
       <a class="btn-wa-nav" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20barang." target="_blank" rel="noopener">Chat WhatsApp</a>
     </div>
   </div>
@@ -273,7 +281,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
       <p class="lead">Toko Berkah Diesel menyediakan v-belt, bearing, spare part mesin, baut &amp; mur, dan peralatan mesin untuk kebutuhan bengkel, pertanian, dan pekerjaan harian Anda di sekitar Tanah Miring.</p>
       <div class="cta">
         <a class="btn btn-wa" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20stok%20dan%20harga%20barang." target="_blank" rel="noopener">Tanya Stok via WhatsApp</a>
-        <a class="btn btn-garis" href="#daftar">Lihat Daftar Barang</a>
+        <a class="btn btn-garis" href="belanja.html#daftar">Lihat Daftar Barang</a>
       </div>
       <p style="margin:18px 0 0;color:#d8dade"><strong style="color:#fff">Jam buka:</strong> Senin–Minggu, pukul <strong style="color:#fff">08.00–17.00 WIT</strong></p>
     </div>
@@ -283,201 +291,13 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
     </div>
   </div>
   <div class="fakta wrap" style="padding:0">
-    <div><b>200+ Jenis Barang</b><span>Peralatan &amp; spare part mesin berbagai ukuran</span></div>
+    <div><b>500+ Jenis Barang</b><span>Peralatan &amp; spare part mesin berbagai ukuran</span></div>
     <div><b>Tanya Dulu, Baru Datang</b><span>Cek stok &amp; harga lewat WhatsApp sebelum berangkat</span></div>
     <div><b>SP.8 Tanah Miring</b><span>Di jalan poros, mudah dijangkau dari Desa Amunkay</span></div>
   </div>
 </header>
 
-<main>
-<section id="belanja">
-  <div class="wrap">
-    <div class="garis-merah"></div>
-    <h2 class="judul">Belanja di Toko Berkah Diesel</h2>
-    <p>Foto pada katalog adalah ilustrasi jenis barang. Pilih kategori yang Anda cari, lalu tanyakan stok, ukuran, dan harganya langsung ke customer service kami. Barang yang belum tampil di sini pun silakan ditanyakan.</p>
-    <div class="katalog">
-      <article class="kartu">
-        <img src="foto/v-belt.jpg" alt="Beberapa v-belt karet hitam berbagai tipe">
-        <div class="isi">
-          <h3>V-Belt</h3>
-          <p>Sabuk penggerak untuk mesin dan peralatan. Sebutkan kode atau ukuran v-belt lama Anda supaya kami carikan yang sama.</p>
-          <a class="tanya" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20v-belt.%20Ukurannya%3A%20" target="_blank" rel="noopener">Tanya stok v-belt →</a>
-        </div>
-      </article>
-      <article class="kartu">
-        <img src="foto/bearing-skf.jpg" alt="Bearing SKF berbagai ukuran">
-        <div class="isi">
-          <h3>Bearing</h3>
-          <p>Bearing berbagai ukuran dan merk, di antaranya SKF, Nachi, dan lain-lain. Sebutkan nomor atau ukuran bearing lama Anda supaya kami carikan yang sama.</p>
-          <a class="tanya" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20bearing.%20Merk%2Fnomornya%3A%20" target="_blank" rel="noopener">Tanya stok bearing →</a>
-        </div>
-      </article>
-      <article class="kartu">
-        <img src="foto/spare-part.webp" alt="Komponen mesin diesel seperti crankshaft, piston, dan injektor di meja bengkel">
-        <div class="isi">
-          <h3>Spare Part Mesin</h3>
-          <p>Suku cadang mesin untuk perawatan dan perbaikan. Ceritakan jenis mesin dan keluhannya, kami bantu carikan komponennya.</p>
-          <a class="tanya" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20spare%20part%20mesin.%20Mesinnya%3A%20" target="_blank" rel="noopener">Tanya spare part →</a>
-        </div>
-      </article>
-      <article class="kartu">
-        <img src="foto/baut-mur.jpg" alt="Aneka baut dan mur logam berbagai ukuran">
-        <div class="isi">
-          <h3>Baut &amp; Mur</h3>
-          <p>Baut dan mur berbagai ukuran untuk perbaikan mesin dan konstruksi ringan. Bawa contoh baut lama bila ragu soal ukurannya.</p>
-          <a class="tanya" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20baut%20%26%20mur.%20Ukurannya%3A%20" target="_blank" rel="noopener">Tanya stok baut &amp; mur →</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="daftar" style="padding-top:0">
-  <div class="wrap">
-    <div class="garis-merah"></div>
-    <h2 class="judul">Daftar Barang</h2>
-    <p>Pilih jenis barangnya dulu, lalu daftar barangnya akan muncul. Butuh beberapa barang sekaligus? Tekan <b>+ Keranjang</b> di tiap barang, lalu tanyakan semuanya dalam satu pesan WhatsApp. Harga dan ketersediaan stok silakan ditanyakan lewat WhatsApp — daftar ini terus kami lengkapi, jadi barang yang belum tampil pun tetap boleh ditanyakan.</p>
-    <div class="cari-box">
-      <label style="display:block">Cari barang
-        <input id="cari-barang" type="search" placeholder="Contoh: baut roda, mur 19, JIS 17" autocomplete="off" style="margin-top:7px">
-      </label>
-      <div class="jenis-grid" id="chip-kategori" role="group" aria-label="Pilih jenis barang">
-        <button type="button" class="jenis" data-kategori="V-Belt"><b>V-Belt</b><span>Lihat daftarnya</span></button>
-        <button type="button" class="jenis" data-kategori="Bearing"><b>Bearing</b><span>Lihat daftarnya</span></button>
-        <button type="button" class="jenis" data-kategori="Spare Part Mesin"><b>Spare Part Mesin</b><span>Lihat daftarnya</span></button>
-        <button type="button" class="jenis" data-kategori="Baut &amp; Mur"><b>Baut &amp; Mur</b><span>Lihat daftarnya</span></button>
-      </div>
-      <p class="hitung" id="hitung-barang" aria-live="polite"></p>
-      <div class="daftar-grid" id="daftar-grid"></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="tanya-box">
-      <div class="kiri">
-        <h2>Cari barang tertentu?</h2>
-        <p>Isi formulir singkat ini, lalu kirim lewat WhatsApp. Pesan Anda akan tersusun rapi sehingga customer service kami bisa langsung mengecek stok dan harganya.</p>
-        <ul>
-          <li>Tulis nama barang dan ukurannya bila tahu</li>
-          <li>Foto barang lama boleh menyusul di chat</li>
-          <li>Tidak wajib beli — tanya dulu juga boleh</li>
-        </ul>
-      </div>
-      <form id="form-tanya">
-        <div class="duo">
-          <label>Nama barang
-            <input id="f-barang" type="text" placeholder="Contoh: v-belt A-42" required>
-          </label>
-          <label>Jumlah
-            <input id="f-jumlah" type="number" min="1" value="1" inputmode="numeric">
-          </label>
-        </div>
-        <label>Ukuran / kode / keterangan
-          <input id="f-ukuran" type="text" placeholder="Contoh: untuk mesin diesel, baut 12 panjang 5 cm">
-        </label>
-        <label>Nama Anda 
-          <input id="f-nama" type="text" placeholder="Nama">
-        </label>
-        <button class="btn btn-wa" type="submit">Kirim Pertanyaan via WhatsApp</button>
-        <p class="catatan">Tombol ini membuka WhatsApp ke nomor 0821-9841-3588 dengan pesan yang sudah terisi. Anda tinggal menekan kirim.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section id="cara" style="padding-top:0">
-  <div class="wrap">
-    <div class="garis-merah"></div>
-    <h2 class="judul">Cara Belanja</h2>
-    <p>Tiga langkah sederhana, tanpa perlu bolak-balik.</p>
-    <div class="langkah">
-      <article>
-        <div class="no">01</div>
-        <h3>Tanya Lewat WhatsApp</h3>
-        <p>Chat customer service di 0821-9841-3588. Sebutkan barang dan ukurannya, atau kirim foto barang lama Anda.</p>
-      </article>
-      <article>
-        <div class="no">02</div>
-        <h3>Kami Cek Stok &amp; Harga</h3>
-        <p>Kami kabari ketersediaan barang beserta harganya, supaya Anda tahu pasti sebelum berangkat ke toko.</p>
-      </article>
-      <article>
-        <div class="no">03</div>
-        <h3>Ambil di Toko</h3>
-        <p>Datang ke Berkah Diesel di Jl. Poros Tanah Miring SP.8, Desa Amunkay. Periksa barangnya, lalu selesaikan pembelian di toko.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="cs" style="padding-top:0">
-  <div class="wrap">
-    <div class="cs">
-      <div class="cs-kartu">
-        <h2>Customer Service</h2>
-        <p>Ada pertanyaan soal stok, harga, ukuran barang, atau lokasi toko? Hubungi kami — dengan senang hati kami bantu.</p>
-        <div class="nomor">0821-9841-3588</div>
-        <div class="cta">
-          <a class="btn btn-wa" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20bertanya." target="_blank" rel="noopener">Chat WhatsApp</a>
-          <a class="btn btn-telp" href="tel:+6282198413588">Telepon</a>
-        </div>
-      </div>
-      <div>
-        <details open>
-          <summary>Bolehkah tanya stok dan harga dulu sebelum datang?</summary>
-          <p>Tentu boleh, justru kami anjurkan. Chat WhatsApp ke 0821-9841-3588, sebutkan barang yang dicari, dan kami kabari stok serta harganya. Jadi perjalanan Anda ke toko tidak sia-sia.</p>
-        </details>
-        <details>
-          <summary>Saya tidak tahu ukuran barangnya, bagaimana?</summary>
-          <p>Kirim foto barang lama Anda lewat WhatsApp, atau bawa barangnya langsung ke toko. Untuk v-belt, kode yang tertera di sabuk lama sangat membantu; untuk baut, contoh baut lama memudahkan kami mencarikan ukuran yang sama.</p>
-        </details>
-        <details>
-          <summary>Barang yang saya cari tidak ada di halaman ini?</summary>
-          <p>Daftar barang di halaman ini terus kami lengkapi. Toko kami menyediakan lebih dari 200 jenis peralatan dan spare part mesin — barang yang belum tampil silakan tanyakan langsung lewat WhatsApp atau formulir di atas.</p>
-        </details>
-        <details>
-          <summary>Jam berapa toko buka?</summary>
-          <p>Kami buka setiap hari, Senin sampai Minggu, pukul 08.00–17.00 WIT. — chat WhatsApp ke 0821-9841-3588 untuk menanyakan stok dan harga.</p>
-        </details>
-        <details>
-          <summary>Di mana lokasi tokonya?</summary>
-          <p>Berkah Diesel berada di Jl. Poros Tanah Miring SP.8, Desa Amunkay, Kecamatan Tanah Miring, Kabupaten Merauke, Provinsi Papua Selatan. Detailnya ada di bagian Lokasi di bawah.</p>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="lokasi" style="padding-top:0">
-  <div class="wrap">
-    <div class="garis-merah"></div>
-    <h2 class="judul">Lokasi Toko</h2>
-    <p>Mampir langsung untuk melihat barangnya, atau chat dulu supaya barang Anda kami siapkan.</p>
-    <div class="lokasi">
-      <div class="alamat">
-        <h3 style="font-size:1.5rem">Berkah Diesel</h3>
-        <address>
-          Jl. Poros Tanah Miring SP.8<br>
-          Desa Amunkay, Kec. Tanah Miring<br>
-          Kab. Merauke, Prov. Papua Selatan
-        </address>
-        <p style="margin:14px 0 0;background:#e9f4ec;border-radius:14px;padding:14px 16px"><strong style="color:#0c3d24;font-size:1.1rem">08.00–17.00 WIT</strong><br><span style="color:#5d6a61;font-weight:600">Buka setiap hari, Senin–Minggu</span></p>
-        <p style="margin:6px 0 0">Melayani kunjungan langsung. Chat WhatsApp dulu untuk menanyakan stok.</p>
-        <div class="cta">
-          <a class="btn btn-merah" href="https://www.google.com/maps/search/?api=1&amp;query=Berkah+Diesel+Jl.+Poros+Tanah+Miring+SP.8+Desa+Amunkay+Tanah+Miring+Merauke+Papua+Selatan" target="_blank" rel="noopener">Buka di Google Maps</a>
-          <a class="btn btn-wa" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20bertanya%20arah%20ke%20toko." target="_blank" rel="noopener">Tanya Arah via WhatsApp</a>
-        </div>
-      </div>
-      <div class="lokasi-foto">
-        <img src="foto/toko-berkah-diesel.jpg" alt="Toko Berkah Diesel di Jl. Poros Tanah Miring SP.8, Desa Amunkay, Merauke">
-        <p class="ilustrasi" style="padding:10px 14px;margin:0;background:var(--kartu)">Toko Berkah Diesel, Tanah Miring SP.8, Amunkay. Buka setiap hari, 08.00–17.00 WIT.</p>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+<main></main>
 
 <footer>
   <div class="wrap">
@@ -486,264 +306,16 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
       <div>Jl. Poros Tanah Miring SP.8, Desa Amunkay, Kec. Tanah Miring, Kab. Merauke, Papua Selatan</div>
     </div>
     <div>
-      <a href="#belanja">Belanja</a> &nbsp;·&nbsp;
-      <a href="#cs">Customer Service</a> &nbsp;·&nbsp;
+      <a href="index.html">Beranda</a> &nbsp;·&nbsp;
+      <a href="belanja.html">Belanja</a> &nbsp;·&nbsp;
+      <a href="cara-belanja.html">Cara Belanja</a> &nbsp;·&nbsp;
+      <a href="customer-service.html">Customer Service</a> &nbsp;·&nbsp;
+      <a href="lokasi.html">Lokasi</a> &nbsp;·&nbsp;
       <a href="tel:+6282198413588">0821-9841-3588</a>
     </div>
   </div>
 </footer>
 
-
-<div class="keranjang-bar" id="keranjang-bar" role="region" aria-label="Keranjang tanya stok">
-  <b id="keranjang-jumlah">Keranjang: 0 barang</b>
-  <button type="button" class="lihat" id="keranjang-lihat">Lihat</button>
-  <button type="button" class="kirim" id="keranjang-kirim">Tanya via WhatsApp</button>
-</div>
-<div class="keranjang-latar" id="keranjang-latar">
-  <div class="keranjang-panel" role="dialog" aria-modal="true" aria-labelledby="keranjang-judul">
-    <h3 id="keranjang-judul">Keranjang Tanya Stok</h3>
-    <p class="sub">Atur jumlahnya, lalu kirim semuanya dalam satu pesan WhatsApp. Harga dan stok kami kabari di chat.</p>
-    <div id="keranjang-isi"></div>
-    <div class="keranjang-aksi">
-      <a class="kirim-wa" id="keranjang-kirim-wa" href="https://wa.me/6282198413588" target="_blank" rel="noopener">Tanya Semua via WhatsApp</a>
-      <button type="button" class="tutup" id="keranjang-tutup">Tutup, lanjut lihat barang</button>
-    </div>
-  </div>
-</div>
-
 <a class="wa-float" href="https://wa.me/6282198413588?text=Halo%20Berkah%20Diesel%2C%20saya%20mau%20tanya%20barang." target="_blank" rel="noopener" aria-label="Chat WhatsApp Berkah Diesel">WhatsApp Kami</a>
-
-<script src="barang.js"></script>
-<script>
-document.getElementById('form-tanya').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var barang = document.getElementById('f-barang').value.trim();
-  var jumlah = document.getElementById('f-jumlah').value.trim();
-  var ukuran = document.getElementById('f-ukuran').value.trim();
-  var nama = document.getElementById('f-nama').value.trim();
-  var pesan = 'Halo Berkah Diesel, saya mau tanya stok dan harga barang berikut:\n' +
-    '- Barang: ' + barang + '\n' +
-    '- Jumlah: ' + (jumlah || '1') + '\n';
-  if (ukuran) pesan += '- Ukuran/keterangan: ' + ukuran + '\n';
-  if (nama) pesan += '\nNama saya ' + nama + '. Terima kasih.';
-  window.open('https://wa.me/6282198413588?text=' + encodeURIComponent(pesan), '_blank');
-});
-/* Keranjang tanya stok: pelanggan mengumpulkan beberapa barang,
-   lalu menanyakannya dalam satu pesan WhatsApp. Tersimpan di HP
-   pelanggan sendiri (localStorage), bukan di server toko. */
-var keranjang = [];
-try { keranjang = JSON.parse(localStorage.getItem('keranjangBerkahDiesel') || '[]'); } catch (e) { keranjang = []; }
-function kunciBarang(b) { return [b.nama, b.kategori, b.ukuran || '', b.merk || ''].join('|'); }
-function detailBarang(b) { return [b.ukuran, b.merk, b.keterangan].filter(Boolean).join(' · '); }
-function simpanKeranjang() {
-  try { localStorage.setItem('keranjangBerkahDiesel', JSON.stringify(keranjang)); } catch (e) {}
-}
-function totalKeranjang() {
-  return keranjang.reduce(function (t, i) { return t + i.jumlah; }, 0);
-}
-function pesanKeranjang() {
-  var baris = keranjang.map(function (i, n) {
-    var d = detailBarang(i);
-    return (n + 1) + '. ' + i.nama + (d ? ' (' + d + ')' : '') + ' — jumlah ' + i.jumlah;
-  });
-  return 'Halo Berkah Diesel, saya mau tanya stok dan harga barang berikut:\n' +
-    baris.join('\n') + '\nTerima kasih.';
-}
-function gambarKeranjang() {
-  var bar = document.getElementById('keranjang-bar');
-  var total = totalKeranjang();
-  bar.classList.toggle('tampil', total > 0);
-  document.getElementById('keranjang-jumlah').textContent =
-    'Keranjang: ' + total + ' barang';
-  var isi = document.getElementById('keranjang-isi');
-  if (!keranjang.length) {
-    isi.innerHTML = '<p class="keranjang-kosong">Keranjangnya masih kosong. Tekan tombol + Keranjang di barang yang Anda cari.</p>';
-  } else {
-    isi.innerHTML = keranjang.map(function (i, n) {
-      var d = detailBarang(i);
-      return '<div class="keranjang-item"><div class="info"><b>' + amanTeks(i.nama) + '</b>' +
-        (d ? '<span>' + amanTeks(d) + '</span>' : '') + '</div>' +
-        '<div class="qty"><button type="button" data-kurang="' + n + '" aria-label="Kurangi">−</button>' +
-        '<b>' + i.jumlah + '</b>' +
-        '<button type="button" data-tambah="' + n + '" aria-label="Tambah">+</button></div>' +
-        '<button type="button" class="hapus-item" data-hapus="' + n + '">Hapus</button></div>';
-    }).join('');
-  }
-  document.getElementById('keranjang-kirim-wa').href =
-    'https://wa.me/6282198413588?text=' + encodeURIComponent(pesanKeranjang());
-}
-function amanTeks(teks) {
-  return String(teks || '').replace(/[&<>"']/g, function (c) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-  });
-}
-function ubahKeranjang() { simpanKeranjang(); gambarKeranjang(); tampilDaftar(); }
-document.getElementById('keranjang-lihat').addEventListener('click', function () {
-  gambarKeranjang();
-  document.getElementById('keranjang-latar').classList.add('tampil');
-});
-document.getElementById('keranjang-tutup').addEventListener('click', function () {
-  document.getElementById('keranjang-latar').classList.remove('tampil');
-});
-document.getElementById('keranjang-latar').addEventListener('click', function (e) {
-  if (e.target === this) this.classList.remove('tampil');
-});
-document.getElementById('keranjang-kirim').addEventListener('click', function () {
-  if (keranjang.length) window.open('https://wa.me/6282198413588?text=' + encodeURIComponent(pesanKeranjang()), '_blank');
-});
-document.getElementById('keranjang-isi').addEventListener('click', function (e) {
-  var t = e.target.closest('button');
-  if (!t) return;
-  if (t.hasAttribute('data-tambah')) keranjang[+t.getAttribute('data-tambah')].jumlah++;
-  else if (t.hasAttribute('data-kurang')) {
-    var i = keranjang[+t.getAttribute('data-kurang')];
-    i.jumlah--;
-    if (i.jumlah < 1) keranjang.splice(+t.getAttribute('data-kurang'), 1);
-  } else if (t.hasAttribute('data-hapus')) keranjang.splice(+t.getAttribute('data-hapus'), 1);
-  else return;
-  ubahKeranjang();
-});
-document.getElementById('daftar-grid').addEventListener('click', function (e) {
-  var t = e.target.closest('.tambah-keranjang');
-  if (!t) return;
-  var b = JSON.parse(t.getAttribute('data-barang'));
-  var ada = keranjang.filter(function (i) { return kunciBarang(i) === kunciBarang(b); })[0];
-  if (ada) ada.jumlah++;
-  else keranjang.push({ nama: b.nama, kategori: b.kategori, ukuran: b.ukuran || '',
-    merk: b.merk || '', keterangan: b.keterangan || '', jumlah: 1 });
-  ubahKeranjang();
-});
-gambarKeranjang();
-var kategoriAktif = '';
-function tampilDaftar() {
-  var kata = document.getElementById('cari-barang').value.trim().toLowerCase();
-  var grid = document.getElementById('daftar-grid');
-  if (!kategoriAktif && !kata) {
-    document.getElementById('hitung-barang').textContent =
-      'Silakan pencet salah satu jenis barang di atas untuk melihat daftarnya.';
-    grid.innerHTML = '';
-    return;
-  }
-  var hasil = daftarBarang.filter(function (b) {
-    var cocokKategori = !kategoriAktif || b.kategori === kategoriAktif;
-    var cocokKata = !kata || (b.nama + ' ' + b.kategori + ' ' + (b.ukuran||'') + ' ' + (b.merk||'') + ' ' + (b.keterangan||'')).toLowerCase().indexOf(kata) !== -1;
-    return cocokKategori && cocokKata;
-  });
-  document.getElementById('hitung-barang').textContent =
-    'Menampilkan ' + hasil.length + ' barang' + (kategoriAktif ? ' jenis ' + kategoriAktif : '') + '.';
-  if (!hasil.length) {
-    grid.innerHTML = '<p class="kosong">Barang yang Anda cari belum tampil di daftar ini. ' +
-      '<a href="https://wa.me/6282198413588?text=' +
-      encodeURIComponent('Halo Berkah Diesel, saya mau tanya barang: ' + (kata || kategoriAktif)) +
-      '" target="_blank" rel="noopener">Tanyakan langsung lewat WhatsApp</a>, ' +
-      'toko kami menyediakan lebih dari 200 jenis barang.</p>';
-    return;
-  }
-  function aman(teks) {
-    return String(teks || '').replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function kartuBarang(b, label) {
-    var detail = [b.ukuran, b.merk, b.keterangan].filter(Boolean).join(' · ');
-    var pesan = 'Halo Berkah Diesel, saya mau tanya stok dan harga ' + b.nama +
-      (detail ? ' (' + detail + ')' : '') + '.';
-    var diKeranjang = keranjang.filter(function (i) { return kunciBarang(i) === kunciBarang(b); })[0];
-    var labelTombol = diKeranjang ? '✓ Di Keranjang (' + diKeranjang.jumlah + ')' : '+ Keranjang';
-    return '<article class="barang"><span class="tag">' + aman(label) + '</span>' +
-      '<h3>' + aman(b.nama) + '</h3>' +
-      (detail ? '<p style="margin:0;color:var(--redup);font-size:.92rem">' + aman(detail) + '</p>' : '') +
-      '<div class="aksi"><button type="button" class="tambah-keranjang' + (diKeranjang ? ' sudah' : '') +
-      '" data-barang="' + aman(JSON.stringify(b)) + '">' + labelTombol + '</button>' +
-      '<a class="tanya-wa" href="https://wa.me/6282198413588?text=' + encodeURIComponent(pesan) +
-      '" target="_blank" rel="noopener">Tanya Stok</a></div></article>';
-  }
-  var urutanSub = ['Baut', 'Baut Roda', 'Baut Nepel', 'Baut JIS', 'Baut Binabol', 'Baut Sekrup', 'Mur', 'Mur Topi', 'Mur Roda'];
-  function subJenis(nama) {
-    if (nama.indexOf('Mur') === 0 && nama.indexOf('Topi') !== -1) return 'Mur Topi';
-    if (nama.indexOf('Mur Roda') === 0) return 'Mur Roda';
-    if (nama.indexOf('Mur') === 0) return 'Mur';
-    if (nama.indexOf('Baut Roda') === 0) return 'Baut Roda';
-    if (nama.indexOf('Baut Nepel') === 0) return 'Baut Nepel';
-    if (nama.indexOf('Baut JIS') === 0) return 'Baut JIS';
-    if (nama.indexOf('Baut Binabol') === 0) return 'Baut Binabol';
-    if (nama.indexOf('Baut Sekrup') === 0) return 'Baut Sekrup';
-    return 'Baut';
-  }
-  var html = '';
-  var urutanKategori = ['V-Belt', 'Bearing', 'Spare Part Mesin', 'Baut & Mur'];
-  hasil.forEach(function (b) {
-    if (urutanKategori.indexOf(b.kategori) === -1) urutanKategori.push(b.kategori);
-  });
-  urutanKategori.forEach(function (kategori) {
-    var grupKategori = hasil.filter(function (b) { return b.kategori === kategori; });
-    if (!grupKategori.length) return;
-    if (kategori !== 'Baut & Mur') {
-      html += '<h3 class="subjudul">' + aman(kategori) + '</h3>' +
-        grupKategori.map(function (b) { return kartuBarang(b, kategori); }).join('');
-      return;
-    }
-    urutanSub.forEach(function (sub) {
-      var grup = grupKategori.filter(function (b) { return subJenis(b.nama) === sub; });
-      if (!grup.length) return;
-      html += '<h3 class="subjudul">' + aman(sub) + '</h3>' +
-        grup.map(function (b) { return kartuBarang(b, sub); }).join('');
-    });
-  });
-  grid.innerHTML = html;
-}
-document.getElementById('cari-barang').addEventListener('input', tampilDaftar);
-document.getElementById('chip-kategori').addEventListener('click', function (e) {
-  var tombol = e.target.closest('.jenis');
-  if (!tombol) return;
-  var dipilih = tombol.getAttribute('data-kategori');
-  kategoriAktif = kategoriAktif === dipilih ? '' : dipilih;
-  var chips = document.querySelectorAll('#chip-kategori .jenis');
-  for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('aktif', chips[i].getAttribute('data-kategori') === kategoriAktif);
-  tampilDaftar();
-});
-tampilDaftar();
-
-/* Data dari Google Sheets: edit spreadsheet-nya, web ikut berubah.
-   Kalau link kosong atau gagal diambil, pakai daftar cadangan di barang.js. */
-function bacaCSV(teks) {
-  var baris = [], sel = '', kolom = [], dalamKutip = false;
-  for (var i = 0; i < teks.length; i++) {
-    var c = teks[i];
-    if (dalamKutip) {
-      if (c === '"' && teks[i+1] === '"') { sel += '"'; i++; }
-      else if (c === '"') dalamKutip = false;
-      else sel += c;
-    } else if (c === '"') dalamKutip = true;
-    else if (c === ',') { kolom.push(sel); sel = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && teks[i+1] === '\n') i++;
-      kolom.push(sel); sel = ''; baris.push(kolom); kolom = [];
-    } else sel += c;
-  }
-  if (sel || kolom.length) { kolom.push(sel); baris.push(kolom); }
-  return baris;
-}
-if (typeof linkSpreadsheet !== 'undefined' && linkSpreadsheet) {
-  var cocok = linkSpreadsheet.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
-  if (cocok) {
-    fetch('https://docs.google.com/spreadsheets/d/' + cocok[1] + '/gviz/tq?tqx=out:csv&headers=1')
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (teks) {
-        var baris = bacaCSV(teks);
-        var data = [];
-        for (var i = 1; i < baris.length; i++) {
-          var k = baris[i];
-          if (!k[0] || !k[0].trim()) continue;
-          if ((k[5] || 'Ya').trim().toLowerCase() === 'tidak') continue;
-          data.push({ nama: k[0].trim(), kategori: (k[1]||'').trim(),
-            ukuran: (k[2]||'').trim(), merk: (k[3]||'').trim(), keterangan: (k[4]||'').trim() });
-        }
-        if (data.length) { daftarBarang = data; tampilDaftar(); }
-      })
-      .catch(function () { /* tetap pakai daftar cadangan */ });
-  }
-}
-</script>
 </body>
 </html>
