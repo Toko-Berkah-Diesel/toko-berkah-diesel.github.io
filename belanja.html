@@ -237,6 +237,12 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
   .wa-float{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .keranjang-bar{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 }
+
+/* status buka/tutup otomatis */
+.status-toko{display:none;align-items:center;gap:7px;font-weight:800;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.status-toko .titik{width:9px;height:9px;border-radius:50%;background:#9aa79e;flex:none}
+.status-toko.buka .titik{background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.25)}
+.status-toko.tutup .titik{background:#ff6b5e;box-shadow:0 0 0 3px rgba(255,107,94,.25)}
 </style>
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">
@@ -280,6 +286,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;padding:8px 0;display:i
 <div class="topbar">
   <div class="wrap">
     <span>Buka setiap hari <b style="color:#f5b301">08.00–17.00 WIT</b></span>
+    <span class="status-toko" aria-live="polite"></span>
     <span>Jl. Poros Tanah Miring SP.8, Desa Amunkay, Kec. Tanah Miring, Kab. Merauke</span>
     <span>Customer Service: <a href="tel:+6282198413588">0821-9841-3588</a></span>
   </div>
@@ -693,5 +700,28 @@ if (typeof linkSpreadsheet !== 'undefined' && linkSpreadsheet) {
   <a href="lokasi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Lokasi</span></a>
 </div>
 
+<script>
+/* Status buka/tutup otomatis mengikuti jam Merauke (WIT), buka setiap hari 08.00-17.00 */
+(function(){
+  var el=document.querySelector(".status-toko");
+  if(!el) return;
+  function perbarui(){
+    var bagian=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jayapura",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    var jam=0,menit=0;
+    bagian.forEach(function(b){ if(b.type==="hour") jam=parseInt(b.value,10)%24; if(b.type==="minute") menit=parseInt(b.value,10); });
+    var sekarang=jam*60+menit, buka=8*60, tutup=17*60;
+    el.style.display="inline-flex";
+    if(sekarang>=buka && sekarang<tutup){
+      el.className="status-toko buka";
+      el.innerHTML='<span class="titik"></span>Buka sekarang \u00b7 tutup 17.00 WIT';
+    }else{
+      el.className="status-toko tutup";
+      el.innerHTML='<span class="titik"></span>Tutup \u00b7 buka '+(sekarang<tutup?"hari ini":"besok")+' 08.00 WIT';
+    }
+  }
+  perbarui();
+  setInterval(perbarui,60000);
+})();
+</script>
 </body>
 </html>
